@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capstone Project Navigator — Writing for Digital Media</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --lab-teal:        #069494;
+  --lab-teal-light:  #e6f7f7;
+  --lab-black:       #1a1a1a;
+  --lab-white:       #ffffff;
+  --lab-grey-mid:    #555555;
+  --lab-grey-light:  #f5f5f5;
+  --lab-grey-border: #e0e0e0;
+  --lab-footer-bg:   #1a1a1a;
+  --lab-footer-text: #cccccc;
+  --green:        #057a55;
+  --green-light:  #def7ec;
+  --red:          #dc2626;
+  --red-light:    #fee2e2;
+  --yellow:       #c27803;
+  --yellow-light: #fdf6b2;
+  --purple:       #7c3aed;
+}
+
+body {
+  font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--lab-black);
+  background: var(--lab-grey-light);
+}
+
+a { color: var(--lab-teal); }
+a:hover { text-decoration: none; }
+
+/* ── HEADER ── */
+.site-header {
+  background: var(--lab-white);
+  border-bottom: 1px solid var(--lab-grey-border);
+  padding: 14px 24px;
+  position: sticky; top: 0; z-index: 100;
+}
+.site-header .inner { max-width: 812px; margin: 0 auto; text-align: center; }
+.site-header .course { font-size: 0.875rem; font-weight: 700; }
+.site-header .credit { font-size: 0.875rem; color: var(--lab-grey-mid); }
+
+/* ── HERO ── */
+.hero { background: var(--lab-teal); color: var(--lab-white); padding: 64px 24px; text-align: center; }
+.hero > * { max-width: 812px; margin-left: auto; margin-right: auto; }
+.hero h1 { font-size: 2.5rem; font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
+.hero .credit { font-size: 0.875rem; color: var(--lab-white); }
+.hero .credit a { color: var(--lab-white); }
+
+/* ── TAB BAR ── */
+.tabs-bar {
+  background: var(--lab-white); border-bottom: 1px solid var(--lab-grey-border);
+  display: flex; overflow-x: auto; scrollbar-width: none;
+  position: sticky; top: 51px; z-index: 99;
+}
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn {
+  font-family: inherit; font-size: 0.875rem; font-weight: 700;
+  padding: 16px 20px; border: none; background: transparent;
+  color: var(--lab-grey-mid); cursor: pointer; white-space: nowrap;
+}
+.tab-btn:hover { color: var(--lab-black); }
+.tab-btn:first-child { margin-left: auto; }
+.tab-btn:last-child { margin-right: auto; }
+.tab-btn.active { background: var(--lab-teal); color: var(--lab-white); }
+
+/* ── PANELS ── */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.container { max-width: 1200px; margin: 0 auto; padding: 56px 24px 80px; }
+.narrow { max-width: 860px; }
+
+h2 { font-size: 1.75rem; font-weight: 700; margin-bottom: 12px; }
+h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 10px; }
+h4 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+p { margin-bottom: 14px; }
+ul { margin: 0 0 16px 20px; }
+li { margin-bottom: 8px; }
+.lead { color: var(--lab-grey-mid); margin-bottom: 24px; }
+.section-label {
+  font-size: 0.75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--lab-grey-mid); border-bottom: 1px solid var(--lab-grey-border);
+  padding-bottom: 8px; margin: 48px 0 20px;
+}
+
+.card { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 24px; margin-bottom: 16px; }
+.card p:last-child, .card ul:last-child { margin-bottom: 0; }
+
+/* ── CALLOUTS ── */
+.callout { padding: 16px 20px; margin: 18px 0; font-size: 0.9375rem; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout.note { background: var(--lab-teal-light); border-left: 4px solid var(--lab-teal); }
+.callout.warn { background: var(--yellow-light);   border-left: 4px solid var(--yellow); }
+.callout.stop { background: var(--red-light);      border-left: 4px solid var(--red); }
+.callout.ok   { background: var(--green-light);    border-left: 4px solid var(--green); }
+
+/* ── STEP ACCORDIONS ── */
+details.step { background: var(--lab-white); border: 1px solid var(--lab-grey-border); margin-bottom: 10px; }
+details.step > summary {
+  padding: 18px 24px; cursor: pointer; list-style: none;
+  display: flex; align-items: baseline; gap: 16px;
+}
+details.step > summary::-webkit-details-marker { display: none; }
+details.step > summary::after { content: '+'; margin-left: auto; font-weight: 700; color: var(--lab-teal); }
+details.step[open] > summary::after { content: '–'; }
+details.step > summary:hover { background: var(--lab-grey-light); }
+details.step[open] > summary { border-bottom: 1px solid var(--lab-grey-border); }
+.step .num {
+  font-size: 0.75rem; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--lab-teal); white-space: nowrap; flex-shrink: 0;
+}
+.step .st { font-size: 1.0625rem; font-weight: 700; }
+.step-body { padding: 20px 24px 24px; }
+.step-body > p:first-child { margin-top: 0; }
+.step .goal { color: var(--lab-grey-mid); margin-bottom: 18px; }
+.keep { border: 1px solid var(--green); background: var(--green-light); padding: 14px 18px; margin-top: 18px; font-size: 0.9375rem; }
+.keep .k { font-size: 0.75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); display: block; }
+.keep p:last-child { margin-bottom: 0; }
+.links { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--lab-grey-border); }
+.links .k { font-size: 0.75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--lab-grey-mid); display: block; margin-bottom: 8px; }
+.links a { display: block; padding: 6px 0; font-size: 0.9375rem; font-weight: 700; }
+
+/* ── STEP MAP (overview) ── */
+.map-item { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 16px 20px; margin-bottom: 8px; display: flex; gap: 16px; align-items: baseline; }
+.map-item .n { font-weight: 700; color: var(--lab-teal); flex-shrink: 0; }
+.map-item .t { font-size: 0.9375rem; }
+.map-item .t strong { display: block; }
+.map-item .t span { color: var(--lab-grey-mid); }
+
+/* ── PAGE CARDS ── */
+.page-card { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 24px; margin-bottom: 16px; }
+.page-card .top { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.tag {
+  font-size: 0.6875rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+  padding: 3px 9px; color: var(--lab-white); background: var(--lab-grey-mid); white-space: nowrap;
+}
+.spec { display: grid; grid-template-columns: 140px 1fr; gap: 8px 16px; font-size: 0.9375rem; }
+.spec .k { font-weight: 700; }
+.spec ul { margin: 0 0 0 18px; }
+.spec li { margin-bottom: 4px; }
+
+/* ── COPY BUTTON ── */
+.copy-row { display: flex; justify-content: flex-end; margin-top: 12px; }
+.copy-btn {
+  font-family: inherit; font-size: 0.8125rem; font-weight: 700;
+  padding: 8px 16px; border: 1px solid var(--lab-teal);
+  background: var(--lab-white); color: var(--lab-teal); cursor: pointer;
+}
+.copy-btn:hover { background: var(--lab-teal); color: var(--lab-white); }
+.copy-btn.copied { background: var(--green); border-color: var(--green); color: var(--lab-white); }
+
+/* ── MORE DETAIL ── */
+details.more { margin-top: 16px; border-top: 1px solid var(--lab-grey-border); padding-top: 14px; }
+details.more summary {
+  list-style: none; cursor: pointer; font-size: 0.875rem; font-weight: 700; color: var(--lab-teal);
+}
+details.more summary::-webkit-details-marker { display: none; }
+details.more summary::before { content: '+ '; }
+details.more[open] summary::before { content: '– '; }
+details.more .more-body { padding-top: 12px; font-size: 0.9375rem; color: var(--lab-grey-mid); }
+details.more .more-body p:last-child { margin-bottom: 0; }
+
+/* ── ROUTER ── */
+.router { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 24px; margin-bottom: 16px; }
+.router .q { font-weight: 700; margin-bottom: 14px; }
+.router .opts { display: flex; flex-direction: column; gap: 8px; }
+.router .opt {
+  font-family: inherit; font-size: 0.9375rem; text-align: left;
+  padding: 12px 16px; border: 1px solid var(--lab-grey-border);
+  background: var(--lab-white); color: var(--lab-black); cursor: pointer;
+}
+.router .opt:hover { border-color: var(--lab-teal); }
+.router .answer { background: var(--lab-teal-light); border-left: 4px solid var(--lab-teal); padding: 18px 20px; }
+.router .answer p:last-child { margin-bottom: 0; }
+.router .again {
+  font-family: inherit; font-size: 0.8125rem; font-weight: 700; margin-top: 14px;
+  background: none; border: none; color: var(--lab-teal); cursor: pointer; padding: 0;
+}
+
+/* ── EXAMPLE BOX ── */
+.example { background: var(--lab-grey-light); border: 1px solid var(--lab-grey-border); padding: 18px 20px; margin: 12px 0 18px; font-size: 0.9375rem; }
+.example .ex-label {
+  font-size: 0.6875rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--lab-grey-mid); display: block; margin-bottom: 10px;
+}
+.example p:last-child { margin-bottom: 0; }
+
+/* ── FACTS STRIP ── */
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 12px; }
+.fact { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 18px 14px; text-align: center; }
+.fact .n { display: block; font-size: 1.75rem; font-weight: 700; color: var(--lab-teal); line-height: 1.2; }
+.fact .l { font-size: 0.8125rem; color: var(--lab-grey-mid); }
+
+/* ── SUBMISSION ROUTES ── */
+.route { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 22px; margin-bottom: 14px; }
+.route.portfolio  { border-left: 4px solid var(--lab-teal); }
+.route.reflection { border-left: 4px solid var(--purple); }
+.route.forum      { border-left: 4px solid var(--yellow); }
+.route.ai-optional { border-left: 4px solid #e87722; }
+.route.ai-required { border-left: 4px solid #26436e; }
+.ai-badge { display: flex; align-items: center; gap: 12px; margin: 12px 0 16px; }
+.ai-badge .icon {
+  width: 38px; height: 38px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--lab-white); font-weight: 700; font-size: 1.0625rem;
+}
+.ai-badge .icon.reported { background: #e87722; }
+.ai-badge .icon.required { background: #26436e; }
+.ai-badge .txt { font-size: 1.125rem; font-weight: 700; }
+.opt-note { font-weight: 400; color: var(--lab-grey-mid); }
+.tag.purple { background: var(--purple); }
+.route .where { font-size: 0.875rem; color: var(--lab-grey-mid); margin-bottom: 12px; }
+.route p:last-child, .route ul:last-child { margin-bottom: 0; }
+
+/* ── RESOURCES ── */
+.res-group { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 22px; margin-bottom: 14px; }
+.res-group a { display: block; padding: 7px 0; font-size: 0.9375rem; font-weight: 700; }
+
+/* ── FAQ ── */
+.qa { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 20px 24px; margin-bottom: 10px; }
+.qa p { margin-bottom: 0; }
+.qa h4 { margin-bottom: 6px; }
+
+.back-top { display: inline-block; margin-top: 32px; font-size: 0.875rem; color: var(--lab-teal); cursor: pointer; font-weight: 700; }
+
+footer.site-footer { background: var(--lab-footer-bg); color: var(--lab-footer-text); padding: 40px 24px; font-size: 0.875rem; }
+footer.site-footer .inner { max-width: 812px; margin: 0 auto; text-align: center; }
+footer.site-footer a { color: var(--lab-white); }
+footer.site-footer p { margin-bottom: 8px; }
+
+/* ── BUTTONS ── */
+.btn {
+  font-family: inherit; font-size: 0.875rem; font-weight: 700;
+  padding: 10px 18px; border: 1px solid var(--lab-teal);
+  background: var(--lab-teal); color: var(--lab-white); cursor: pointer;
+}
+.btn:hover { background: var(--lab-white); color: var(--lab-teal); }
+.btn.ghost { background: var(--lab-white); color: var(--lab-teal); }
+.btn.ghost:hover { background: var(--lab-teal); color: var(--lab-white); }
+.btn-row { margin-top: 14px; }
+
+/* ── PRINT BUTTON ── */
+.print-row { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+
+/* ══════════════ PRINT ══════════════ */
+@media print {
+  body {
+    background: #fff; font-size: 10.5pt; line-height: 1.45;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .site-header, .tabs-bar, .back-top, .copy-row, .print-row,
+  #tab-next, .router { display: none !important; }
+
+  .hero {
+    background: #fff; color: #000; text-align: left;
+    padding: 0 0 12pt; border-bottom: 2pt solid #000; margin-bottom: 16pt;
+  }
+  .hero h1 { font-size: 20pt; margin-bottom: 6pt; }
+  .hero .credit, .hero .credit a { color: #000; }
+
+  .tab-panel { display: block !important; }
+  .container { max-width: none; padding: 0 0 18pt; }
+
+  .tab-panel::before {
+    content: attr(data-print-title);
+    display: block; font-size: 15pt; font-weight: 700;
+    border-bottom: 1.5pt solid #000; padding-bottom: 4pt; margin: 18pt 0 12pt;
+    break-after: avoid;
+  }
+  #tab-start::before { margin-top: 0; }
+  .tab-panel > .container > h2 { display: none; }
+
+  h3 { font-size: 12pt; }
+  h4 { font-size: 11pt; }
+  a { color: #000; text-decoration: underline; }
+
+  details.step, .card, .route, .page-card, .res-group, .qa,
+  .example, .keep, .callout, .map-item, .fact {
+    break-inside: avoid; border: 0.75pt solid #999;
+  }
+  details.step { margin-bottom: 8pt; }
+  details.step summary { padding: 8pt 10pt; border-bottom: 0.75pt solid #999; }
+  details.step summary::after { content: ''; }
+  details.more { border-top: 0.75pt dotted #999; }
+  details.more summary { color: #000; }
+  details.more summary::before, details.more[open] summary::before { content: ''; }
+  details.more summary::after { content: ' ↓'; }
+  .step-body { padding: 10pt; }
+
+  .fact .n { color: #000; }
+  .ai-badge .icon { border: 0.75pt solid #000; }
+  .section-label { margin: 18pt 0 8pt; }
+  footer.site-footer { background: #fff; color: #000; border-top: 1.5pt solid #000; padding: 12pt 0 0; }
+  footer.site-footer a { color: #000; }
+}
+
+@media (max-width: 768px) {
+  .container { padding: 36px 20px 60px; }
+  .hero { padding: 40px 20px; }
+  .hero h1 { font-size: 1.875rem; }
+  .tabs-bar { top: 47px; }
+  .card, .page-card, .route, .res-group { padding: 20px; }
+  .facts { grid-template-columns: repeat(3, 1fr); }
+  details.step summary { padding: 16px 18px; gap: 10px; }
+  details.step summary { flex-wrap: wrap; }
+  .step-body { padding: 16px 18px 20px; }
+  .spec { grid-template-columns: 1fr; gap: 2px 0; }
+  .spec .k { margin-top: 10px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <div class="course">Writing for Digital Media · Capstone Project</div>
+    <div class="credit">Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a> (Language Centre, <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a>)</div>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Capstone Project Navigator</h1>
+  <div class="credit">
+    Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a>
+    (Language Centre, <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a>)
+  </div>
+</section>
+
+<nav class="tabs-bar">
+  <button class="tab-btn active" data-tab="start">Start Here</button>
+  <button class="tab-btn" data-tab="next">What Next?</button>
+  <button class="tab-btn" data-tab="steps">The 8 Steps</button>
+  <button class="tab-btn" data-tab="pages">Your 4 Pages</button>
+  <button class="tab-btn" data-tab="ai">Using AI</button>
+  <button class="tab-btn" data-tab="submit">What to Submit</button>
+  <button class="tab-btn" data-tab="assessment">Assessment</button>
+  <button class="tab-btn" data-tab="resources">Resources</button>
+  <button class="tab-btn" data-tab="faq">Questions</button>
+</nav>
+
+
+<!-- ═══════════ START HERE ═══════════ -->
+<div class="tab-panel active" id="tab-start" data-print-title="The capstone project">
+<div class="container narrow">
+  <div class="print-row">
+    <button class="btn ghost" id="print-btn">Print the whole guide</button>
+  </div>
+
+  <h2>What you make</h2>
+  <p class="lead">Read this page first. It shows you the whole project.</p>
+
+  <div class="card">
+    <p><strong>Your objective.</strong> You create a website for an imaginary organisation or company. You produce the content in English. You write and use your own AI feedback instructions to improve your writing. Then you promote your website on social media.</p>
+    <p>Your organisation should offer something for university students like you. Beyond that, the website can be about anything. Be creative.</p>
+    <p>Google Sites is recommended for the website: it is easy to use, and you can sign in with your LAB/LUT account. Any similar tool you prefer is also fine, for example Wix, WordPress.com or Canva, or, if you build your own pages, a hosting service such as Netlify or GitHub Pages.</p>
+    <p>There are eight steps.</p>
+  </div>
+
+  <p class="section-label">The assignment in brief</p>
+  <div class="card">
+    <ul style="margin-bottom:0">
+      <li>You come up with a business idea and create three customer personas.</li>
+      <li>You draft the text for four pages in Word.</li>
+      <li>You write your own AI feedback instructions and use them to improve your drafts.</li>
+      <li>You build your website with four pages:
+        <ul>
+          <li>About Us — text and a timeline</li>
+          <li>Product/service — text and images</li>
+          <li>How to Use — text and a video</li>
+          <li>Why Choose Us — text and two graphs</li>
+        </ul>
+      </li>
+      <li>You write two short reflections about your AI feedback instructions. You submit these separately.</li>
+      <li>You promote your website with three social media posts in the forum, and you comment and reply as a customer and as your company.</li>
+      <li>You submit everything else as one PDF: your capstone project portfolio.</li>
+    </ul>
+  </div>
+
+  <p class="section-label">The eight steps</p>
+  <div class="map-item"><span class="n">1</span><span class="t"><strong>Come up with a business idea</strong><span>Invent the organisation.</span></span></div>
+  <div class="map-item"><span class="n">2</span><span class="t"><strong>Create customer personas</strong><span>Decide who you are writing for.</span></span></div>
+  <div class="map-item"><span class="n">3</span><span class="t"><strong>Draft the text for all four pages</strong><span>Write in Word first.</span></span></div>
+  <div class="map-item"><span class="n">4</span><span class="t"><strong>Write your AI feedback instructions</strong><span>Tell the AI what feedback you want. Then submit Reflection 1.</span></span></div>
+  <div class="map-item"><span class="n">5</span><span class="t"><strong>Use your AI feedback instructions</strong><span>Get feedback and improve your writing.</span></span></div>
+  <div class="map-item"><span class="n">6</span><span class="t"><strong>Build your website</strong><span>Four pages, with a timeline, images, a video and two graphs.</span></span></div>
+  <div class="map-item"><span class="n">7</span><span class="t"><strong>Feedback reflection</strong><span>Submit Reflection 2: how your instructions worked.</span></span></div>
+  <div class="map-item"><span class="n">8</span><span class="t"><strong>Promote your website on social media</strong><span>Three posts in the forum, then comments and replies.</span></span></div>
+
+  <p class="section-label">Three things to watch</p>
+
+  <div class="callout stop">
+    <p><strong>1. Reflection 1 comes before Step 5.</strong> Submit it at the end of Step 4. After you use your instructions, you cannot describe your first thinking any more.</p>
+  </div>
+  <div class="callout warn">
+    <p><strong>2. Save your first draft as a separate file.</strong> Your portfolio needs the draft and the improved version. Do not write over the draft.</p>
+  </div>
+  <div class="callout warn">
+    <p><strong>3. There are three places to submit.</strong> The portfolio, the two reflections and the forum are separate. Check the <strong>What to Submit</strong> tab before you finish.</p>
+  </div>
+  <div class="callout note">
+    <p><strong>Before you start, read the Using AI tab.</strong> AI is optional in one part of this project and required in another. The tab explains which is which, and how to keep your data safe.</p>
+  </div>
+  <div class="callout note">
+    <p><strong>Already started?</strong> The <strong>What Next?</strong> tab asks you two questions and takes you straight to the step you need.</p>
+  </div>
+
+  <p class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</p>
+</div>
+</div>
+
+
+<!-- ═══════════ WHAT NEXT ═══════════ -->
+<div class="tab-panel" id="tab-next">
+<div class="container narrow">
+  <h2>What next?</h2>
+  <p class="lead">Not sure where you are in the project? Answer two questions and go straight to the right step.</p>
+
+  <div class="router" id="router"></div>
+
+  <div class="callout note">
+    <p>Come back to this tab whenever you pick the project up again. It takes you to one step, so you do not have to read all eight to find your place.</p>
+  </div>
+
+  <p class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</p>
+</div>
+</div>
+
+
+<!-- ═══════════ THE 8 STEPS ═══════════ -->
+<div class="tab-panel" id="tab-steps" data-print-title="The eight steps">
+<div class="container narrow">
+  <h2>The eight steps</h2>
+  <p class="lead">Work through them in order. Open a step to see what to do. Each step tells you what to keep for your portfolio.</p>
+
+  <details class="step">
+    <summary><span class="num">Step 1</span><span class="st">Come up with a business idea</span></summary>
+    <div class="step-body">
+    <p class="goal">Invent the organisation that everything else grows from.</p>
+    <p>Invent an organisation or company. It must offer a product or service for university students.</p>
+    <p>Write a short description of your idea. Say what the organisation does, what it offers, and who it is for.</p>
+    <div class="keep"><span class="k">Keep this</span><p>Your business idea. It goes in your portfolio.</p></div>
+    <details class="more"><summary>More detail</summary><div class="more-body">
+      <p>A clear idea makes every later step easier. Your personas, your four pages and your promotional posts all come out of this description, so a vague idea means vague writing later.</p>
+    </div></details>
+    </div>
+  </details>
+
+  <details class="step">
+    <summary><span class="num">Step 2</span><span class="st">Create customer personas</span></summary>
+    <div class="step-body">
+    <p class="goal">Decide who you are writing for, before you write.</p>
+    <p>Create three customer personas. They are the people who will use your website.</p>
+    <p>Do this before you write any content.</p>
+    <p>Take time to think your personas through. Make each one detailed and realistic, so that it feels like a real person:</p>
+    <ul>
+      <li>give each persona a name, an age and a short background;</li>
+      <li>describe their goals, needs and challenges, and how your product or service can help them;</li>
+      <li>add a picture of each persona, for example a stock photo or an AI-generated image.</li>
+    </ul>
+    <div class="links">
+      <span class="k">Read these first</span>
+      <a href="https://drive.google.com/file/d/1xgxWu5krci3aXmW0kbXt2WwF9qyf5wNV/view?usp=drive_link" target="_blank">Personas →</a>
+      <a href="https://www.nngroup.com/articles/personas-study-guide/" target="_blank">Personas: Study Guide →</a>
+    </div>
+    <div class="keep"><span class="k">Keep this</span><p>Your three personas. They go in your portfolio.</p></div>
+    <details class="more"><summary>More detail</summary><div class="more-body">
+      <p>Personas tell you who you are writing for. Once you have three of them, you can test every sentence you write: would this person understand it, and does it answer their question?</p>
+    </div></details>
+    </div>
+  </details>
+
+  <details class="step">
+    <summary><span class="num">Step 3</span><span class="st">Draft the text for all four pages</span></summary>
+    <div class="step-body">
+    <p class="goal">Write everything in Word. You build the site later.</p>
+    <p>Write the text for all four pages in Word. You build the website in Step 6.</p>
+    <details class="more"><summary>Why write in Word first?</summary><div class="more-body">
+      <p>You improve your text with AI feedback in Step 5, before you build anything. If you write straight into the website, you end up rebuilding pages every time the text changes.</p>
+    </div></details>
+    <p>Write for the web:</p>
+    <ul>
+      <li>clear headings;</li>
+      <li>short paragraphs;</li>
+      <li>bulleted lists where they help;</li>
+      <li>text in small chunks; and</li>
+      <li>left-aligned text.</li>
+    </ul>
+    <p>Keep your personas in mind. Each page has its own length and style. The <strong>Your 4 Pages</strong> tab has the details.</p>
+    <p>Also plan the parts you need later. These are the timeline dates, the video script, the two graphs, and the places where images go.</p>
+    <div class="keep"><span class="k">Keep this</span><p>Your first draft, saved as a separate file. You need it later, so do not write over it.</p></div>
+    </div>
+  </details>
+
+  <details class="step">
+    <summary><span class="num">Step 4</span><span class="st">Write your AI feedback instructions (+ Reflection 1)</span></summary>
+    <div class="step-body">
+    <p class="goal">Tell the AI what feedback you want, then reflect on your choices.</p>
+    <p>AI feedback instructions are the instructions, and any materials, you give an AI so that it gives you feedback on your work. You are not asking the AI to write for you.</p>
+    <p>First, read the assignment again. Then write your instructions.</p>
+    <p>You can ask for feedback on anything that matters to you. For example, your language, or how well your text works as web writing.</p>
+    <details class="more"><summary>What do AI feedback instructions look like?</summary><div class="more-body">
+      <p>They can say what the work is and who it is for, what to look at, what the AI should not do or comment on, how it should answer, and how the feedback should be presented. You can also give the AI materials, such as the assignment description.</p>
+      <p>The quality of your instructions is not graded. What matters is that you write them, use them, and can explain your thinking afterwards.</p>
+    </div></details>
+    <p>Write one set of instructions for your draft. If the pages need different kinds of feedback, add page-specific instructions to that one set.</p>
+    <div class="links">
+      <span class="k">Guidance</span>
+      <a href="https://docs.google.com/document/d/1Xfje8kbqRYiRMx2o_YL22pmRMnHRPYs1FMMIMEHZwMg/edit?usp=sharing" target="_blank">Guidance: Writing AI feedback instructions →</a>
+    </div>
+    <div class="callout stop">
+      <p><strong>Stop. Do this before Step 5.</strong></p>
+      <p>Complete the <strong>Design reflection (Reflection 1)</strong>: describe your instructions and your thinking. Include a copy of your instructions and a note on any materials you give the AI.</p>
+      <p><a href="https://docs.google.com/document/d/1RPmvo00XfWKp1xNr4Lk-eFuePANwXmiUp2NLr-ha89g/edit?usp=sharing" target="_blank">Reflection tasks</a> · <a href="https://moodle.lut.fi/mod/assign/view.php?id=2257863" target="_blank">Reflection 1 submission</a></p>
+    </div>
+    <div class="keep"><span class="k">Keep this</span><p>Your instructions. Reflection 1 is submitted on its own, not in your portfolio.</p></div>
+    </div>
+  </details>
+
+  <details class="step">
+    <summary><span class="num">Step 5</span><span class="st">Use your AI feedback instructions</span></summary>
+    <div class="step-body">
+    <p class="goal">Get the feedback, then do something with it.</p>
+    <p>Give Copilot your AI feedback instructions and your drafts. Read the feedback and use it to improve your writing.</p>
+    <p>Use your instructions as many times as you like. Change them if the feedback is not what you want. Keep every version, with the final one marked.</p>
+    <details class="more"><summary>More detail</summary><div class="more-body">
+      <p>Changing your instructions is not a mistake. Step 7 asks you what you changed and why, so every change gives you something to write about.</p>
+      <p>You decide which feedback to use. You do not have to accept everything the AI says.</p>
+    </div></details>
+    <div class="keep"><span class="k">Keep this</span><p>Your improved writing, and every version of your instructions, with the final one marked. You need both later.</p></div>
+    </div>
+  </details>
+
+  <details class="step">
+    <summary><span class="num">Step 6</span><span class="st">Build your website</span></summary>
+    <div class="step-body">
+    <p class="goal">Turn your text into four live pages.</p>
+    <p>Build your website with your improved writing. Google Sites is recommended: it is easy to use, and you can sign in with your LAB/LUT account. Any similar tool you prefer is also fine, for example Wix, WordPress.com or Canva, or, if you build your own pages, a hosting service such as Netlify or GitHub Pages.</p>
+    <p>The text matters most. Still, make the site look as good as you can.</p>
+    <details class="more"><summary>How good does it have to look?</summary><div class="more-body">
+      <p>Visual appeal is one of the grading criteria, within the limits of your website tool. A simple, tidy site is fine. Do not lose time fighting the platform.</p>
+    </div></details>
+    <p><strong>Add the visual part of each page:</strong></p>
+    <ul>
+      <li><strong>About Us</strong> — a timeline with your 6 to 8 key dates.</li>
+      <li><strong>Product/service</strong> — images of your product or service.</li>
+      <li><strong>How to Use</strong> — your video. Record it from your script. Upload it to YouTube. Correct the automatic captions. Then embed it on the page. Your face does not need to be in it.</li>
+      <li><strong>Why Choose Us</strong> — your two graphs. Make them clear and label them.</li>
+    </ul>
+    <p><strong>Then finish every page:</strong> add the course notice. It is in the <strong>Your 4 Pages</strong> tab.</p>
+    <p>Last, publish your website. You share the link in Step 8.</p>
+    <div class="links">
+      <span class="k">Links for this step</span>
+      <a href="https://support.google.com/a/users/answer/9314941" target="_blank">Create your first site with Google Sites →</a>
+      <a href="https://sites.google.com/" target="_blank">Google Sites →</a>
+      <a href="https://www.google.com/search?udm=2&amp;q=company+history+timeline+examples" target="_blank">Timeline examples →</a>
+      <a href="https://www.monash.edu/student-academic-success/improve-your-academic-english/the-language-of/the-language-of-writing-about-data" target="_blank">The language of writing about data →</a>
+    </div>
+    <div class="keep"><span class="k">Keep this</span><p>The link to your website and the link to your video. Both go in your portfolio.</p></div>
+    </div>
+  </details>
+
+  <details class="step">
+    <summary><span class="num">Step 7</span><span class="st">Feedback reflection</span></summary>
+    <div class="step-body">
+    <p class="goal">Say how your instructions actually worked.</p>
+    <p>Once your website is built, complete the <strong>Feedback reflection (Reflection 2)</strong>. It asks you:</p>
+    <ul>
+      <li>how you used your AI feedback instructions;</li>
+      <li>what feedback you got;</li>
+      <li>what you changed; and</li>
+      <li>how well your choices worked.</li>
+    </ul>
+    <p>Include all versions of your instructions, with the final one marked.</p>
+    <details class="more"><summary>Why do it straight away?</summary><div class="more-body">
+      <p>The reflection asks what you changed and why. Those details fade fast. If you leave it for two weeks, you will be guessing at your own decisions.</p>
+    </div></details>
+    <div class="links">
+      <span class="k">Links for this step</span>
+      <a href="https://docs.google.com/document/d/1RPmvo00XfWKp1xNr4Lk-eFuePANwXmiUp2NLr-ha89g/edit?usp=sharing" target="_blank">Reflection tasks →</a>
+      <a href="https://moodle.lut.fi/mod/assign/view.php?id=2257864" target="_blank">Reflection 2 submission →</a>
+    </div>
+    <div class="callout note">
+      <p>Both reflections are part of the assignment. You must do them. They are assessed on completion only, and <strong>not marked for language or content</strong>. Write freely, in your own words.</p>
+    </div>
+    <div class="keep"><span class="k">Keep this</span><p>Nothing. Reflection 2 is submitted on its own, not in your portfolio.</p></div>
+    </div>
+  </details>
+
+  <details class="step">
+    <summary><span class="num">Step 8</span><span class="st">Promote your website on social media</span></summary>
+    <div class="step-body">
+    <p class="goal">Three posts, then interact as a customer and as your company.</p>
+    <p><strong>8.1 Write three posts.</strong></p>
+    <ul>
+      <li><strong>LinkedIn</strong> — announce the launch. Include the link to your website.</li>
+      <li><strong>Instagram</strong> — promote your product or service: a caption and an image.</li>
+      <li><strong>X or Threads</strong> — point readers to your How to Use page.</li>
+    </ul>
+    <p>Each post should:</p>
+    <ul>
+      <li>put the main point first, before <em>See more</em>;</li>
+      <li>have a typical length for the platform (see <em>Ideal Social Media Post Length</em> in Study Package D of the <a href="https://moodle.lut.fi/mod/resource/view.php?id=2257838" target="_blank">Coursebook</a>);</li>
+      <li>use hashtags or emoji where they fit; and</li>
+      <li>end with a call to action and a link.</li>
+    </ul>
+    <p>Label each post, for example <strong>[LinkedIn]</strong>.</p>
+    <p><strong>8.2 Post your campaign in the forum</strong> (one thread per student):</p>
+    <ul>
+      <li>Title: the name of your organisation. First message: your website link and your LinkedIn post.</li>
+      <li>Reply to your own first message twice: your Instagram post, then your X or Threads post.</li>
+      <li>Tip: choose <em>Display replies in nested form</em>.</li>
+    </ul>
+    <p><strong>8.3 As a customer,</strong> comment on or ask about the posts in at least two peers' threads. Start with threads that have fewer comments.</p>
+    <p><strong>8.4 As your company,</strong> answer the comments or questions on your posts (at least two, if you receive them).</p>
+    <details class="more"><summary>Why three different platforms?</summary><div class="more-body">
+      <p>Each platform has its own readers, length and style. Writing the same message three ways shows that you can adapt your writing to a real audience.</p>
+    </div></details>
+    <div class="links">
+      <span class="k">Links for this step</span>
+      <a href="https://drive.google.com/file/d/11OJvrxa9XFd9-MINEu7rrCcU9JPVgyUq/view?usp=sharing" target="_blank">How to Write an Effective Tweet →</a>
+      <a href="https://drive.google.com/file/d/1cgQxUbelB71UoLC8RfiB6GUWwGiNXtrj/view?usp=drive_link" target="_blank">What Makes a Great Tweet →</a>
+      <a href="https://moodle.lut.fi/mod/resource/view.php?id=2257838" target="_blank">Coursebook →</a>
+      <a href="https://moodle.lut.fi/mod/forum/view.php?id=2257862" target="_blank">Capstone project: publish and promote your website (forum) →</a>
+    </div>
+    <div class="keep"><span class="k">Keep this</span><p>Your three posts. They go in your portfolio too.</p></div>
+    </div>
+  </details>
+
+  <p class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</p>
+</div>
+</div>
+
+
+<!-- ═══════════ YOUR 4 PAGES ═══════════ -->
+<div class="tab-panel" id="tab-pages" data-print-title="Your four pages">
+<div class="container narrow">
+  <h2>Your four pages</h2>
+  <p class="lead">Each page has its own length and style.</p>
+
+  <div class="callout note">
+    <p>You write the text in Step 3. You add the visual part in Step 6. Planning the visual part early makes Step 6 fast.</p>
+  </div>
+
+  <div class="page-card">
+    <div class="top"><span class="tag">Page 1</span><h3 style="margin:0">About Us</h3></div>
+    <div class="spec">
+      <span class="k">What it is</span><span>Your organisation's story, and how it started.</span>
+      <span class="k">Length</span><span>About 500 words</span>
+      <span class="k">Style</span><span>Mostly narrative</span>
+      <span class="k">Must include</span><span><ul>
+        <li>One challenge the organisation has overcome.</li>
+        <li>Your 6 to 8 key dates for the timeline.</li>
+      </ul></span>
+      <span class="k">Visual (Step 6)</span><span>A timeline of those dates.</span>
+    </div>
+  </div>
+
+  <div class="page-card">
+    <div class="top"><span class="tag">Page 2</span><h3 style="margin:0">Product / Service</h3></div>
+    <div class="spec">
+      <span class="k">What it is</span><span>A description of your product or service and its main features.</span>
+      <span class="k">Length</span><span>About 400 words</span>
+      <span class="k">Style</span><span>Expository, descriptive and persuasive</span>
+      <span class="k">Must include</span><span><ul>
+        <li>At least one claim with evidence. The evidence can be invented.</li>
+        <li>A note in your draft showing where the images go.</li>
+      </ul></span>
+      <span class="k">Visual (Step 6)</span><span>Images of your product or service.</span>
+    </div>
+  </div>
+
+  <div class="page-card">
+    <div class="top"><span class="tag">Page 3</span><h3 style="margin:0">How to Use</h3></div>
+    <div class="spec">
+      <span class="k">What it is</span><span>Instructions on how to use or order your product or service.</span>
+      <span class="k">Length</span><span>200–300 words in total, not counting the video script</span>
+      <span class="k">Style</span><span>Bullet points, in the imperative mood (for example, <em>Download the app</em>)</span>
+      <span class="k">Must include</span><span><ul>
+        <li>The script for a 3 to 4 minute how-to video.</li>
+        <li>A note in your draft showing where the images go.</li>
+      </ul></span>
+      <span class="k">Visual (Step 6)</span><span>The video, embedded on the page.</span>
+    </div>
+  </div>
+
+  <div class="page-card">
+    <div class="top"><span class="tag">Page 4</span><h3 style="margin:0">Why Choose Us</h3></div>
+    <div class="spec">
+      <span class="k">What it is</span><span>A comparison. Why should a student choose you and not a competitor?</span>
+      <span class="k">Length</span><span>About 500 words</span>
+      <span class="k">Style</span><span>Expository and persuasive</span>
+      <span class="k">Must include</span><span><ul>
+        <li>One or two competitors. They can be real or invented.</li>
+        <li>Two or three points that matter to students.</li>
+        <li>A plan for two graphs. You can invent the numbers.</li>
+      </ul></span>
+      <span class="k">Visual (Step 6)</span><span>Two clear, labelled graphs.</span>
+    </div>
+  </div>
+
+  <p class="section-label">Every page also needs this notice</p>
+  <div class="card">
+    <div class="example">
+      <span class="ex-label">Copy this text</span>
+      <p id="notif-text">This website is a learning project created in the Writing for Digital Media course at <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a> / <a href="https://www.lut.fi/en" target="_blank">LUT University</a>.</p>
+      <div class="copy-row"><button class="copy-btn" data-copy="notif-text">Copy the text</button></div>
+    </div>
+  </div>
+
+  <p class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</p>
+</div>
+</div>
+
+
+<!-- ═══════════ USING AI ═══════════ -->
+<div class="tab-panel" id="tab-ai" data-print-title="Using AI">
+<div class="container narrow">
+  <h2>Using AI</h2>
+  <p class="lead">This project uses AI in two different ways. Read both.</p>
+
+  <div class="route ai-optional">
+    <h4>1 · Producing your content <span class="opt-note">(optional)</span></h4>
+    <div class="ai-badge"><span class="icon reported">AI</span><span class="txt">AI reported</span></div>
+    <p>You may use AI for your writing, images, video and so on. Use as much or as little as you like, or none at all. This part is your choice.</p>
+    <p style="margin-bottom:0">If you do use AI here, you must document how. See <strong>What to Submit</strong>.</p>
+  </div>
+
+  <div class="route ai-required">
+    <h4>2 · Your AI feedback instructions (Steps 4 and 5) <span class="opt-note">(required)</span></h4>
+    <div class="ai-badge"><span class="icon required">AI</span><span class="txt">AI required</span></div>
+    <p>In Steps 4 and 5 you write your own AI feedback instructions and use them to improve your writing.</p>
+    <p style="margin-bottom:0">This part is required. Everyone does it.</p>
+  </div>
+
+  <div class="callout stop">
+    <p><strong>Protect your data.</strong></p>
+    <ul style="margin-bottom:0">
+      <li>For Steps 4 and 5, use Microsoft Copilot with your university account (@lab or @lut). This is recommended for all AI use in this project.</li>
+      <li>Many AI tools may not comply with the GDPR, the EU law on privacy.</li>
+      <li>Never give an AI tool private or sensitive information.</li>
+    </ul>
+  </div>
+
+  <p class="section-label">Copilot</p>
+  <div class="callout note">
+    <p>Teachers may require students to use Copilot for coursework. As a LAB or LUT student you can sign in to Microsoft Copilot in protected mode with your own credentials.</p>
+  </div>
+
+  <div class="res-group">
+    <h4>Links</h4>
+    <a href="https://elab.lab.fi/en/it-instructions-and-study-tools/study-systems/microsoft-copilot" target="_blank">Copilot: instructions for LAB students →</a>
+    <a href="https://elut.lut.fi/en/it-instructions-and-study-tools/study-systems/microsoft-copilot" target="_blank">Copilot: instructions for LUT students →</a>
+    <a href="https://elab.lab.fi/en/completing-studies/rules-and-regulations/ai-based-tools-policies" target="_blank">LAB: AI-based tools policy →</a>
+    <a href="https://elut.lut.fi/en/completing-studies/rules-and-regulations/ai-based-tools-policies" target="_blank">LUT: AI-based tools policy →</a>
+  </div>
+
+  <p class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</p>
+</div>
+</div>
+
+
+<!-- ═══════════ WHAT TO SUBMIT ═══════════ -->
+<div class="tab-panel" id="tab-submit" data-print-title="What to submit">
+<div class="container narrow">
+  <h2>What to submit</h2>
+  <p class="lead">There are three places. Check all three before you finish.</p>
+
+  <div class="route portfolio">
+    <h4>1 · Your portfolio</h4>
+    <p class="where">One PDF · <a href="https://moodle.lut.fi/mod/assign/view.php?id=2257865" target="_blank">Capstone project: submission</a></p>
+    <ul>
+      <li>Your business idea (Step 1)</li>
+      <li>Your three personas (Step 2)</li>
+      <li>The text for all four pages: your <strong>first draft</strong> (Step 3)</li>
+      <li>The text for all four pages: your <strong>final version</strong> (Step 5)</li>
+      <li>A link to your website (Step 6)</li>
+      <li>A link to your video (Step 6)</li>
+      <li>Your three social media posts (Step 8)</li>
+      <li>Your <a href="https://drive.google.com/file/d/1R-J6iCbNQPf3guFyK7FrNQ0vUfzR4Skc/view?usp=drive_link" target="_blank">AI use report</a>, if you used AI to produce content</li>
+    </ul>
+    <div class="callout note">
+      <p><strong>Did you use AI to produce content?</strong> Then document how. Fill in the <a href="https://drive.google.com/file/d/1R-J6iCbNQPf3guFyK7FrNQ0vUfzR4Skc/view?usp=drive_link" target="_blank">AI use report</a> and put it in your portfolio. This is part of your grade. See the <strong>Using AI</strong> tab.</p>
+    </div>
+  </div>
+
+  <div class="route reflection">
+    <h4>2 · Your two reflections</h4>
+    <p class="where">Submitted on their own · <a href="https://docs.google.com/document/d/1RPmvo00XfWKp1xNr4Lk-eFuePANwXmiUp2NLr-ha89g/edit?usp=sharing" target="_blank">Reflection tasks</a></p>
+    <ul>
+      <li><a href="https://moodle.lut.fi/mod/assign/view.php?id=2257863" target="_blank">Reflection 1 submission</a> — the Design reflection, at the end of Step 4, before you use your instructions.</li>
+      <li><a href="https://moodle.lut.fi/mod/assign/view.php?id=2257864" target="_blank">Reflection 2 submission</a> — the Feedback reflection, in Step 7, once your website is built.</li>
+    </ul>
+    <p>They are <strong>not</strong> part of your portfolio. They are assessed on completion only, and not marked for language or content.</p>
+  </div>
+
+  <div class="route forum">
+    <h4>3 · The forum</h4>
+    <p class="where"><a href="https://moodle.lut.fi/mod/forum/view.php?id=2257862" target="_blank">Capstone project: publish and promote your website</a></p>
+    <p>Post your campaign here (Step 8): one thread with your website link and your three posts. Then comment on at least two peers' threads and answer the comments on yours (at least two, if you receive them).</p>
+  </div>
+
+  <div class="callout ok">
+    <p>That is everything. Well done.</p>
+    <p>After you get your grade, you can take the website down and delete the video, unless you want to keep them.</p>
+  </div>
+
+  <p class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</p>
+</div>
+</div>
+
+
+<!-- ═══════════ ASSESSMENT ═══════════ -->
+<div class="tab-panel" id="tab-assessment" data-print-title="Assessment">
+<div class="container narrow">
+  <h2>Assessment</h2>
+  <p class="lead">Your portfolio gets a grade from 0 to 5. Some parts are checked only for completion.</p>
+
+  <p class="section-label">What the grade is based on</p>
+  <div class="card">
+    <ul style="margin-bottom:0">
+      <li><strong>Content.</strong> You did what the steps ask for.</li>
+      <li><strong>Writing styles.</strong> Expository, persuasive, narrative and descriptive, in the right places.</li>
+      <li><strong>Writing for the web and social media.</strong></li>
+      <li><strong>Language.</strong> Grammar, punctuation, plain English and readability.</li>
+      <li><strong>Visual appeal</strong>, within the limits of your website tool.</li>
+      <li><strong>Your use of AI</strong>, if you used it to produce content. It must be clearly documented.</li>
+    </ul>
+  </div>
+
+  <p class="section-label">Checked only for completion</p>
+  <div class="callout ok">
+    <p>These parts are required, but they are not graded for quality:</p>
+    <ul style="margin-bottom:0">
+      <li><strong>Writing and using your AI feedback instructions</strong> (Steps 4 and 5).</li>
+      <li><strong>Your two reflections</strong> (Steps 4 and 7). They are not graded for language or content. Write freely.</li>
+    </ul>
+  </div>
+
+  <p class="section-label">See what a good submission looks like</p>
+  <div class="card">
+    <p>The course page has examples from previous years, from very good (4/5) to excellent (5/5). Those students gave permission to share their work.</p>
+    <p style="margin-bottom:0">The examples follow an earlier version of this assignment, so they do not contain every part you have to do. Use them for the standard, not for the checklist.</p>
+  </div>
+
+  <p class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</p>
+</div>
+</div>
+
+
+<!-- ═══════════ RESOURCES ═══════════ -->
+<div class="tab-panel" id="tab-resources" data-print-title="All the links">
+<div class="container narrow">
+  <h2>All the links</h2>
+  <p class="lead">Everything from the assignment, in one place.</p>
+
+  <div class="res-group">
+    <h4>Your audience (Step 2)</h4>
+    <a href="https://drive.google.com/file/d/1xgxWu5krci3aXmW0kbXt2WwF9qyf5wNV/view?usp=drive_link" target="_blank">Personas →</a>
+    <a href="https://www.nngroup.com/articles/personas-study-guide/" target="_blank">Personas: Study Guide →</a>
+  </div>
+
+  <div class="res-group">
+    <h4>Your AI feedback instructions (Steps 4, 5 and 7)</h4>
+    <a href="https://docs.google.com/document/d/1Xfje8kbqRYiRMx2o_YL22pmRMnHRPYs1FMMIMEHZwMg/edit?usp=sharing" target="_blank">Guidance: Writing AI feedback instructions →</a>
+    <a href="https://docs.google.com/document/d/1RPmvo00XfWKp1xNr4Lk-eFuePANwXmiUp2NLr-ha89g/edit?usp=sharing" target="_blank">Reflection tasks →</a>
+  </div>
+
+  <div class="res-group">
+    <h4>Using AI safely</h4>
+    <a href="https://elab.lab.fi/en/it-instructions-and-study-tools/study-systems/microsoft-copilot" target="_blank">Copilot: instructions for LAB students →</a>
+    <a href="https://elut.lut.fi/en/it-instructions-and-study-tools/study-systems/microsoft-copilot" target="_blank">Copilot: instructions for LUT students →</a>
+    <a href="https://elab.lab.fi/en/completing-studies/rules-and-regulations/ai-based-tools-policies" target="_blank">LAB: AI-based tools policy →</a>
+    <a href="https://elut.lut.fi/en/completing-studies/rules-and-regulations/ai-based-tools-policies" target="_blank">LUT: AI-based tools policy →</a>
+  </div>
+
+  <div class="res-group">
+    <h4>Building the website (Step 6)</h4>
+    <a href="https://support.google.com/a/users/answer/9314941" target="_blank">Create your first site with Google Sites →</a>
+    <a href="https://sites.google.com/" target="_blank">Google Sites →</a>
+    <a href="https://www.google.com/search?udm=2&amp;q=company+history+timeline+examples" target="_blank">Timeline examples →</a>
+    <a href="https://www.monash.edu/student-academic-success/improve-your-academic-english/the-language-of/the-language-of-writing-about-data" target="_blank">The language of writing about data →</a>
+  </div>
+
+  <div class="res-group">
+    <h4>Promoting the website (Step 8)</h4>
+    <a href="https://moodle.lut.fi/mod/resource/view.php?id=2257838" target="_blank">Coursebook (Ideal Social Media Post Length, Study Package D) →</a>
+    <a href="https://drive.google.com/file/d/11OJvrxa9XFd9-MINEu7rrCcU9JPVgyUq/view?usp=sharing" target="_blank">How to Write an Effective Tweet →</a>
+    <a href="https://drive.google.com/file/d/1cgQxUbelB71UoLC8RfiB6GUWwGiNXtrj/view?usp=drive_link" target="_blank">What Makes a Great Tweet →</a>
+  </div>
+
+  <div class="res-group">
+    <h4>Submitting</h4>
+    <a href="https://moodle.lut.fi/mod/assign/view.php?id=2257865" target="_blank">Capstone project: submission (your portfolio) →</a>
+    <a href="https://moodle.lut.fi/mod/assign/view.php?id=2257863" target="_blank">Reflection 1 submission (after Step 4) →</a>
+    <a href="https://moodle.lut.fi/mod/assign/view.php?id=2257864" target="_blank">Reflection 2 submission (Step 7) →</a>
+    <a href="https://moodle.lut.fi/mod/forum/view.php?id=2257862" target="_blank">Capstone project: publish and promote your website (forum) →</a>
+    <a href="https://drive.google.com/file/d/1R-J6iCbNQPf3guFyK7FrNQ0vUfzR4Skc/view?usp=drive_link" target="_blank">AI use report →</a>
+  </div>
+
+  <p class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</p>
+</div>
+</div>
+
+
+<!-- ═══════════ QUESTIONS ═══════════ -->
+<div class="tab-panel" id="tab-faq" data-print-title="Questions">
+<div class="container narrow">
+  <h2>Questions</h2>
+  <p class="lead">If your question is not here, ask in the course.</p>
+
+  <div class="qa">
+    <h4>Does my organisation have to be real?</h4>
+    <p>No. Invent it. It only has to offer something to university students, in English.</p>
+  </div>
+  <div class="qa">
+    <h4>Can I use something other than Google Sites?</h4>
+    <p>Yes. Google Sites is recommended because it is easy to use and works with your LAB/LUT account, but any similar tool you prefer is fine, for example Wix, WordPress.com or Canva. If you build your own pages, you can publish them with a hosting service such as Netlify or GitHub Pages.</p>
+  </div>
+  <div class="qa">
+    <h4>Do I have to be in the video?</h4>
+    <p>No. A screen recording of a presentation is fine. The video is 3 to 4 minutes long.</p>
+  </div>
+  <div class="qa">
+    <h4>Can I invent the evidence and the numbers?</h4>
+    <p>Yes. Your claim on page 2 and the numbers in your graphs can be invented. How you present them is what counts.</p>
+  </div>
+  <div class="qa">
+    <h4>Do the reflections go in my portfolio?</h4>
+    <p>No. You submit them on their own.</p>
+  </div>
+  <div class="qa">
+    <h4>Are the reflections marked for language?</h4>
+    <p>No. They are assessed on completion only. You still have to do them.</p>
+  </div>
+  <div class="qa">
+    <h4>Can I change my AI feedback instructions after I start using them?</h4>
+    <p>Yes, as often as you like. Keep every version, with the final one marked. Step 7 asks about them.</p>
+  </div>
+  <div class="qa">
+    <h4>Why do I need my first draft as well as the final version?</h4>
+    <p>Your portfolio must show both. Save your draft as a separate file before you start editing.</p>
+  </div>
+  <div class="qa">
+    <h4>What if the AI feedback is not useful?</h4>
+    <p>That is a useful result. Write about it in Step 7. You can also make your instructions more exact and try again.</p>
+  </div>
+  <div class="qa">
+    <h4>How much do I have to write?</h4>
+    <p>About 1,500 words of website text: About Us about 500, Product/service about 400, How to Use 200–300 (not counting the video script), and Why Choose Us about 500. On top of that you write the video script, three posts, your comments and replies, and two reflections (about 50 words or more for each question).</p>
+  </div>
+  <div class="qa">
+    <h4>Are my AI feedback instructions graded?</h4>
+    <p>No. You must write them and use them, but their quality is not graded.</p>
+  </div>
+  <div class="qa">
+    <h4>Do I have to use AI to write my content?</h4>
+    <p>No. That part is your choice. Only the AI feedback instructions in Steps 4 and 5 are required.</p>
+  </div>
+  <div class="qa">
+    <h4>Can I see examples of good work?</h4>
+    <p>Yes. The course page has examples from previous years, graded 4/5 and 5/5. They follow an older version of the assignment, so they do not show every part.</p>
+  </div>
+
+  <p class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</p>
+</div>
+</div>
+
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a> — Language Centre,
+       <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a> /
+       <a href="https://www.lut.fi/en" target="_blank">LUT University</a></p>
+    <p>If anything here is different from the course page on Moodle, the course page is correct.</p>
+    <p>Created with Claude Opus 5.6</p>
+  </div>
+</footer>
+
+<script>
+/* ── COPY BUTTONS ── */
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.dataset.copy);
+    const text = el.innerText.trim();
+    const done = () => {
+      const old = btn.textContent;
+      btn.textContent = 'Copied';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = old; btn.classList.remove('copied'); }, 2000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallback(text, done));
+    } else {
+      fallback(text, done);
+    }
+  });
+});
+function fallback(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) { /* clipboard blocked */ }
+  document.body.removeChild(ta);
+}
+
+/* ── WHERE SHOULD I START? ── */
+const TREE = {
+  q: 'How far have you got?',
+  o: [
+    ['I am just starting', {
+      q: 'Do you have your business idea written down?',
+      o: [
+        ['Not yet', { step: 1, msg: 'Start with Step 1. Invent your organisation and write a short description of it.' }],
+        ['Yes, I have it', { step: 2, msg: 'Go to Step 2 and create your three personas. Do this before you write any content.' }]
+      ]
+    }],
+    ['I am writing the content', {
+      q: 'Are all four pages drafted in Word?',
+      o: [
+        ['Not yet', { step: 3, msg: 'Go to Step 3. Draft all four pages before you touch the website.' }],
+        ['Yes, all four', { step: 4, msg: 'Go to Step 4 and write your AI feedback instructions. Remember to submit Reflection 1 at the end of that step.' }]
+      ]
+    }],
+    ['I am working with AI feedback', {
+      q: 'Have you submitted Reflection 1?',
+      o: [
+        ['Not yet', { step: 4, msg: 'Do that first. Submit Reflection 1 before you use your instructions, or you cannot describe your original thinking honestly.', link: ['Reflection 1 submission', 'https://moodle.lut.fi/mod/assign/view.php?id=2257863'] }],
+        ['Yes, submitted', { step: 5, msg: 'Go to Step 5. Use your instructions and improve your writing. Keep the improved version as a separate file.' }]
+      ]
+    }],
+    ['I am building the website', {
+      q: 'Is your website live?',
+      o: [
+        ['Not yet', { step: 6, msg: 'Go to Step 6 and build your four pages. Add the timeline, the images, the video and the two graphs.' }],
+        ['Yes, it is live', { step: 7, msg: 'Go to Step 7 and write Reflection 2 now, while you still remember what you changed.', link: ['Reflection 2 submission', 'https://moodle.lut.fi/mod/assign/view.php?id=2257864'] }]
+      ]
+    }],
+    ['I am promoting the website', {
+      q: 'Have you posted your campaign and your comments in the forum?',
+      o: [
+        ['Not yet', { step: 8, msg: 'Go to Step 8. Post your three posts in one thread, then comment on at least two peers’ threads and answer the comments on your posts.' }],
+        ['Yes, everything is done', { tab: 'submit', msg: 'Check the What to Submit tab. There are three separate places, and it is easy to forget one.' }]
+      ]
+    }]
+  ]
+};
+
+function renderRouter(node) {
+  const el = document.getElementById('router');
+  if (node.q) {
+    el.innerHTML = '<p class="q">' + node.q + '</p><div class="opts">' +
+      node.o.map((opt, i) => '<button class="opt" data-i="' + i + '">' + opt[0] + '</button>').join('') +
+      '</div>';
+    el.querySelectorAll('.opt').forEach(b => {
+      b.addEventListener('click', () => renderRouter(node.o[parseInt(b.dataset.i, 10)][1]));
+    });
+  } else {
+    let html = '<div class="answer"><p>' + node.msg + '</p>';
+    if (node.link) html += '<p><a href="' + node.link[1] + '" target="_blank">' + node.link[0] + ' →</a></p>';
+    html += '</div>';
+    if (node.step) html += '<div class="btn-row"><button class="btn" id="router-go">Open Step ' + node.step + '</button></div>';
+    if (node.tab) html += '<div class="btn-row"><button class="btn" id="router-tab">Open What to Submit</button></div>';
+    html += '<br><button class="again" id="router-again">← Start again</button>';
+    el.innerHTML = html;
+    const go = document.getElementById('router-go');
+    if (go) go.addEventListener('click', () => openStep(node.step));
+    const tb = document.getElementById('router-tab');
+    if (tb) tb.addEventListener('click', () => switchTab('submit'));
+    document.getElementById('router-again').addEventListener('click', () => renderRouter(TREE));
+  }
+}
+function switchTab(name) {
+  const btn = document.querySelector('.tab-btn[data-tab="' + name + '"]');
+  if (btn) btn.click();
+}
+function openStep(n) {
+  switchTab('steps');
+  const steps = document.querySelectorAll('details.step');
+  steps.forEach(s => s.open = false);
+  const target = steps[n - 1];
+  if (target) {
+    target.open = true;
+    setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  }
+}
+renderRouter(TREE);
+
+/* ── PRINTING ── */
+let printMemory = [];
+function expandForPrint() {
+  printMemory = [];
+  document.querySelectorAll('details').forEach(d => {
+    printMemory.push([d, d.open]);
+    d.open = true;
+  });
+}
+function restoreAfterPrint() {
+  printMemory.forEach(pair => { pair[0].open = pair[1]; });
+  printMemory = [];
+}
+window.addEventListener('beforeprint', expandForPrint);
+window.addEventListener('afterprint', restoreAfterPrint);
+document.getElementById('print-btn').addEventListener('click', () => window.print());
+
+/* ── TABS ── */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
